@@ -1,2 +1,5 @@
 timestamp_utc,idea_id,stage,result,detail
 2027-01-01T10:45:04.273762+00:00,none,napkin,skipped,0 eligible inbox cards; STOP.flag locked; no test run
+2027-01-01T10:58:35.601482+00:00,funding_reset_drift,napkin,fail,"score 9/12, wins 9/20, median net -0.0367%, control median -0.0005%"
+2027-01-01T10:58:35.601705+00:00,macro_release_continuation,napkin,fail,"score 10/12, wins 9/20, median net -0.1488%, control median 0.2376%"
+2027-01-01T10:58:35.601807+00:00,session_open_range_break,napkin,fail,"score 10/12, wins 11/20, median net 0.2257%, control median -0.1416%"

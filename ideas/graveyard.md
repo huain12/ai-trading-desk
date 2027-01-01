@@ -13,3 +13,12 @@
 
 ## liquidation_proxy_rebound
 - Cause of death: backtest 2027-01-01, 294 trades, PF 0.576, drawdown 36.1%, total -88.5%, hidden PF 0.184. Loses after fees.
+
+## funding_reset_drift
+- Cause of death: napkin test failed - score 9/12, wins 9/20, median net -0.0367%, control median -0.0005%
+
+## macro_release_continuation
+- Cause of death: napkin test failed - score 10/12, wins 9/20, median net -0.1488%, control median 0.2376%
+
+## session_open_range_break
+- Cause of death: napkin test failed - score 10/12, wins 11/20, median net 0.2257%, control median -0.1416%

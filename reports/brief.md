@@ -97,3 +97,38 @@ Not in inbox, not backtested. Approve by number before any card is written.
 - Gap filled: Time-of-day structure untested. Different from
   weekend_momentum (day-of-week) and round_number_fade (price level,
   against the move) - this is session timing, with the move.
+
+## Ideas A/B/C approved 2027-01-01 - napkin results (ALL FAIL, buried)
+User approved A+B+C. Cards written to ideas/inbox.md before testing.
+STOP.flag stayed in place (locked), gates unchanged, risk wall untouched,
+paper only. Napkin = last 20 events vs 20 controls, first 75% of each
+dataset only, fees 0.06%/side. Pass needs >=12/20 + median net > 0 +
+better than controls. No survivors, so no Strategy Lab backtest was run
+(backtest gates only apply to survivors); winners.csv still 0 rows.
+
+| Idea | Score | Napkin wins | Median net | Control median | Trades/PF/DD | Verdict |
+|---|---|---|---|---|---|---|
+| A funding_reset_drift | 9/12 | 9/20 | -0.0367% | -0.0005% | n/a (napkin fail) | FAIL -> graveyard |
+| B macro_release_continuation | 10/12 | 9/20 | -0.1488% | +0.2376% | n/a (napkin fail) | FAIL -> graveyard |
+| C session_open_range_break | 10/12 | 11/20 | +0.2257% | -0.1416% | n/a (napkin fail) | FAIL -> graveyard |
+
+Data (OKX public, BTC-USDT-SWAP):
+- A: funding history only 303 points (2026-09-22 to 2027-01-01, OKX
+  limit); dataset last 3000x1h (2026-08-29 to 2027-01-01), research
+  first 75% to 2026-12-01, 209 settlement events available, last 20
+  tested. Controls = T+3h ordinary hour, same direction sign.
+- B: 27 confirmed events in research window (CPI 08:30 ET per BLS
+  schedule https://www.bls.gov/schedule/2026/home.htm and FOMC 14:00 ET
+  decision day per Federal Reserve
+  https://www.Federalreserve.Gov/newsevents/pressreleases/monetary20240809a.htm;
+  2025-10 CPI never published, excluded; 2025-01-29 FOMC excluded as
+  before dataset start 2025-03-05). Research = first 75% of 16000x1h
+  (to 2026-07-18). 15m candles fetched per event; controls = same
+  clock time 7 days earlier. Ordinary days beat release days.
+- C: 16000x15m (2026-07-18 to 2027-01-01), research first 75%;
+  54 session range-break events, 51 controls (03:00/18:00 UTC).
+  Median positive but only 11/20 wins - below the 12/20 gate, buried.
+  Gate not lowered to save it.
+
+Counts after cycle: inbox cards 3 (all tested), survivors 0, winners 0.
+Next: new gap ideas only; A/B/C are buried and must not return renamed.
