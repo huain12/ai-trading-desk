@@ -96,3 +96,14 @@ def test_decisions_logged(tmp_path):
     w.check(order(order_id="o2", leverage=2), AccountState())
     log = (tmp_path / "risk.log").read_text()
     assert "APPROVED" in log and "BLOCKED" in log
+
+
+def test_per_trade_risk_capped_at_half_percent(tmp_path):
+    w = wall(tmp_path)
+    state = AccountState(balance=1000.0)
+    ok, _, risk = w.check(order(), state)
+    assert ok and risk == 0.005
+    qty = w.position_size(order(), state)
+    loss_at_stop = qty * abs(order().entry_price - order().stop_price)
+    assert loss_at_stop <= 1000.0 * 0.005 + 1e-9
+    
