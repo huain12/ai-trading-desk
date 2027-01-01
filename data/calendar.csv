@@ -1,1 +1,9 @@
 event_date_utc,asset,event_type,description,source_url,confirmed
+2027-01-01T16:00:00Z,BTC,funding_reset,OKX perpetual funding settlement (default 8h cycle 00:00/08:00/16:00 UTC),https://www.okx.com/help/perps-funding-fee-mechanism,true
+2027-01-01T16:00:00Z,ETH,funding_reset,OKX perpetual funding settlement (default 8h cycle 00:00/08:00/16:00 UTC),https://www.okx.com/help/perps-funding-fee-mechanism,true
+2027-01-02T00:00:00Z,BTC,funding_reset,OKX perpetual funding settlement (default 8h cycle 00:00/08:00/16:00 UTC),https://www.okx.com/help/perps-funding-fee-mechanism,true
+2027-01-02T00:00:00Z,ETH,funding_reset,OKX perpetual funding settlement (default 8h cycle 00:00/08:00/16:00 UTC),https://www.okx.com/help/perps-funding-fee-mechanism,true
+2027-01-02T08:00:00Z,BTC,funding_reset,OKX perpetual funding settlement (default 8h cycle 00:00/08:00/16:00 UTC),https://www.okx.com/help/perps-funding-fee-mechanism,true
+2027-01-02T08:00:00Z,ETH,funding_reset,OKX perpetual funding settlement (default 8h cycle 00:00/08:00/16:00 UTC),https://www.okx.com/help/perps-funding-fee-mechanism,true
+2027-01-13T13:30:00Z,USD,macro_release,US CPI December 2026 release 08:30 ET (13:30 UTC),https://www.bls.gov/schedule/news_release/cpi.htm,true
+2027-01-27T19:00:00Z,USD,macro_release,FOMC meeting Jan 26-27 2027 policy decision second day 14:00 ET (19:00 UTC) tentative schedule,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm,true

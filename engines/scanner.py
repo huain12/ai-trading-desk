@@ -125,12 +125,14 @@ def append_cards(cards, inbox_path, graveyard_path):
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     room = MAX_IDEAS_PER_DAY - _today_card_count(inbox_path)
     added = 0
+    seen = set()
     for card in cards:
         if added >= room:
             break
         key = card["behavior"].lower()
-        if key in graveyard:
+        if key in graveyard or key in seen:
             continue  # buried ideas never return under a new name
+        seen.add(key)
         with open(inbox_path, "a", encoding="utf-8") as fh:
             fh.write(f"\n## Card {today} - {card['behavior']}\n"
                      f"- Behavior: {card['behavior']}\n"
@@ -145,7 +147,51 @@ def append_cards(cards, inbox_path, graveyard_path):
     return added
 
 
-def main():
+def dry_run():
+    """Read-only scan: fetch public data, apply stale-skip / 4-per-day cap /
+    graveyard dedupe, print would-be cards. Writes NOTHING, so it is safe
+    while STOP.flag locks the normal scanner. Never deletes STOP.flag."""
+    now = time.time()
+    tickers = fetch_tickers()
+    events = upcoming_events(os.path.join(ROOT, "data", "calendar.csv"))
+    print(f"DRY-RUN {datetime.now(timezone.utc).isoformat()} "
+          f"(STOP.flag {'present - locked' if os.path.exists(os.path.join(ROOT, 'STOP.flag')) else 'absent'})")
+    for sym, d in tickers.items():
+        age = now - d["ts"] if d["ts"] else None
+        stale = d["source"] == "mock-unavailable" or age is None or age > MAX_DATA_AGE_SEC
+        print(f"  {sym}: price={d['price']} funding={d['funding']:.4%} "
+              f"source={d['source']} age_sec={age if age is None else round(age, 1)} "
+              f"{'SKIP stale/unavailable' if stale else 'ok'}")
+    print(f"  calendar events next 24h: {len(events)}")
+    for ev in events:
+        print(f"    {ev['event_date_utc']} {ev['asset']} {ev['event_type']} "
+              f"confirmed={ev.get('confirmed')}")
+    cards = detect_cards(tickers, events, now=now)
+    graveyard = ""
+    gy = os.path.join(ROOT, "ideas", "graveyard.md")
+    if os.path.exists(gy):
+        with open(gy, encoding="utf-8") as fh:
+            graveyard = fh.read().lower()
+    room = MAX_IDEAS_PER_DAY - _today_card_count(
+        os.path.join(ROOT, "ideas", "inbox.md"))
+    seen, kept = set(), []
+    for c in cards:
+        key = c["behavior"].lower()
+        if key in graveyard or key in seen:
+            continue
+        seen.add(key); kept.append(c)
+    kept = kept[:max(room, 0)]
+    print(f"  would-be cards: {len(cards)} detected, {len(kept)} after "
+          f"graveyard dedupe + cap room {room} (NOT written)")
+    for c in kept:
+        print(f"    CARD {c['behavior']} | {c['direction']} | {c['window']}")
+    return 0
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if "--dry-run" in argv:
+        return dry_run()
     if os.path.exists(os.path.join(ROOT, "STOP.flag")):
         print("STOP.flag present - scanner locked, nothing written.")
         return 0
