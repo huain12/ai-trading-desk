@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: market-scanner
+    cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
